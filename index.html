@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Kashif Beauties | Snowy Winter Sale</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fffdfb;
+      color: #2e2a28;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .logo, .hero h1 { font-family: 'Playfair Display', serif; }
+    :root {
+      --gold: #c9a87b;
+      --nude: #f5efe8;
+      --dark: #2c2522;
+      --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+    
+    /* Animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    
+    /* Top Bar */
+    .top-bar {
+      background: white; border-bottom: 1px solid #f0e5de; padding: 0.8rem 2rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+    .logo h1 { font-size: 1.9rem; color: #2c2522; }
+    .logo span { color: var(--gold); }
+    .search-bar {
+      display: flex; align-items: center; background: var(--nude); border-radius: 60px;
+      padding: 0.4rem 1rem; width: 260px; transition: 0.3s;
+    }
+    .search-bar:focus-within { box-shadow: 0 0 0 2px var(--gold); }
+    .search-bar input { border: none; background: transparent; padding: 0.5rem; width: 100%; outline: none; }
+    .search-bar button { background: none; border: none; color: var(--gold); cursor: pointer; }
+    .header-icons { display: flex; gap: 1.5rem; align-items: center; }
+    .header-icons i { font-size: 1.3rem; color: #3e3530; cursor: pointer; transition: all 0.3s; }
+    .header-icons i:hover { color: var(--gold); transform: scale(1.1); }
+    nav {
+      background: white; padding: 0.8rem 2rem; border-bottom: 1px solid #f3e9e2;
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    }
+    nav a { text-decoration: none; color: #4a3f3a; font-weight: 500; cursor: pointer; transition: 0.3s; position: relative; }
+    nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--gold); transition: width 0.3s; }
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--gold); }
+    .btn-primary {
+      background: var(--gold); border: none; padding: 0.9rem 2rem; border-radius: 40px;
+      font-weight: 600; color: white; cursor: pointer; transition: all 0.3s; display: inline-block;
+    }
+    .btn-primary:hover { background: #b48b5a; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(201,168,123,0.3); }
+    
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #f9e0c5, #f5cfb5);
+      margin: 1rem 2rem; border-radius: 48px; padding: 2rem; text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      position: relative;
+      z-index: 2;
+    }
+    .hero-banner h2 { font-size: 2.5rem; color: #2c2522; }
+    .hero-banner .highlight { color: var(--gold); font-weight: bold; }
+    
+    /* Category Cards */
+    .category-grid {
+      display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 3rem 0;
+      position: relative;
+      z-index: 2;
+    }
+    .category-card {
+      background: white; width: 220px; padding: 1.5rem; text-align: center; border-radius: 32px;
+      cursor: pointer; transition: all 0.4s; border: 1px solid #f0e0d4; box-shadow: var(--shadow-sm);
+    }
+    .category-card:hover { transform: translateY(-10px); border-color: var(--gold); }
+    .category-card img { width: 100px; height: 100px; object-fit: cover; border-radius: 50%; margin-bottom: 1rem; border: 3px solid var(--gold); }
+    .category-card h3 { font-size: 1.5rem; margin: 0.5rem 0; }
+    
+    /* Product Grid */
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; margin: 2rem 0; }
+    .product-card {
+      background: white; border-radius: 28px; overflow: hidden; transition: all 0.4s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03); border: 1px solid #f3e4db; cursor: pointer;
+    }
+    .product-card:hover { transform: translateY(-8px) scale(1.01); border-color: var(--gold); }
+    .product-img { height: 220px; display: flex; align-items: center; justify-content: center; background: #faf3ef; }
+    .product-img img { width: 70%; object-fit: contain; height: 160px; transition: 0.4s; }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-info { padding: 1.2rem; }
+    .product-title { font-weight: 600; font-size: 1rem; }
+    .price { color: var(--gold); font-weight: 700; margin: 0.3rem 0; }
+    .rating { color: #ffb347; font-size: 0.8rem; }
+    .add-to-cart-btn { background: #f9ede6; border: none; width: 100%; padding: 0.5rem; border-radius: 40px; margin-top: 0.5rem; cursor: pointer; transition: 0.3s; }
+    .add-to-cart-btn:hover { background: var(--gold); color: white; }
+    
+    /* Modals */
+    .modal {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); z-index: 1000;
+      justify-content: center; align-items: center; overflow-y: auto;
+    }
+    .modal-content {
+      background: white; max-width: 500px; width: 90%; border-radius: 48px; padding: 2rem;
+      position: relative; animation: fadeInUp 0.3s;
+    }
+    .close-modal { position: absolute; top: 20px; right: 25px; font-size: 28px; cursor: pointer; }
+    .modal-content input, .modal-content textarea { width: 100%; padding: 0.8rem; margin: 0.8rem 0; border: 1px solid #f0e0d4; border-radius: 60px; }
+    
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: white;
+      z-index: 1001; box-shadow: -5px 0 20px rgba(0,0,0,0.1); transition: right 0.3s; padding: 1.5rem;
+      overflow-y: auto; border-left: 3px solid var(--gold);
+    }
+    .cart-sidebar.open { right: 0; }
+    .cart-item { display: flex; gap: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; }
+    .whatsapp-float {
+      position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white;
+      width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 30px; z-index: 99; transition: 0.3s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); background: #128C7E; }
+    
+    /* Snow Effect */
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.8;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+    @media (max-width: 768px) { .container { padding: 0 1rem; } .cart-sidebar { width: 100%; right: -100%; } }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="logo"><h1>Kashif <span>Beauties</span></h1></div>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search products...">
+    <button id="searchBtn"><i class="fas fa-search"></i></button>
+  </div>
+  <div class="header-icons">
+    <i class="far fa-heart" id="wishlistIcon"></i>
+    <i class="fas fa-shopping-bag" id="cartIcon"></i>
+    <i class="far fa-user" id="userIcon"></i>
+  </div>
+</div>
+<nav>
+  <a data-page="home">Home</a>
+  <a data-page="shop">All Products</a>
+  <a data-page="about">About</a>
+  <a data-page="contact">Contact</a>
+  <a data-page="privacy">Privacy</a>
+</nav>
+
+<main id="app-root"></main>
+
+<a href="https://wa.me/923450959199?text=Hello%20Kashif%20Beauties%2C%20I%20want%20to%20place%20an%20order" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Cart Sidebar -->
+<div id="cartSidebar" class="cart-sidebar">
+  <div style="display: flex; justify-content: space-between;"><h3>Your Cart</h3><span id="closeCart" style="cursor:pointer;">?</span></div>
+  <div id="cartItemsList"></div>
+  <div id="cartTotal" style="font-weight: bold; margin: 1rem 0;"></div>
+  <button id="checkoutBtn" class="btn-primary" style="width:100%;">Proceed to Checkout</button>
+</div>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeLoginModal">&times;</span>
+    <h3>Login / Signup</h3>
+    <input type="text" id="loginName" placeholder="Full Name">
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button id="loginBtnAction" class="btn-primary">Login / Sign Up</button>
+    <p id="loginMessage" style="margin-top:1rem; font-size:0.8rem;"></p>
+  </div>
+</div>
+
+<!-- Customer Details Modal -->
+<div id="customerModal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" id="closeCustomerModal">&times;</span>
+    <h3>Order Details</h3>
+    <input type="text" id="custName" placeholder="Full Name" required>
+    <input type="tel" id="custPhone" placeholder="Phone Number (e.g., 03XXXXXXXXX)" required>
+    <textarea id="custAddress" rows="3" placeholder="Complete Address" required></textarea>
+    <button id="placeOrderBtn" class="btn-primary">Place Order ?</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid container">
+    <div><h3>Kashif Beauties</h3><p>Where beauty meets confidence.</p></div>
+    <div><h4>Quick Links</h4><p><a data-page="shop" style="color:#ddd; cursor:pointer;">Shop</a><br><a data-page="about">About</a><br><a data-page="contact">Contact</a><br><a data-page="privacy">Privacy Policy</a></p></div>
+    <div><h4>Contact</h4><p><i class="fas fa-phone"></i> +92 345 0959199<br><i class="fas fa-envelope"></i> hello@kashifbeauties.com</p>
+      <div><i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i> <i class="fab fa-pinterest"></i></div>
+    </div>
+  </div>
+  <div class="container" style="text-align:center; margin-top: 2rem;">© 2026 Kashif Beauties — Radiance Redefined. Prices in PKR.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 800, once: true, offset: 50 });
+
+  // ---------- SNOW EFFECT ----------
+  function createSnow() {
+    const snowContainer = document.createElement('div');
+    snowContainer.style.position = 'fixed';
+    snowContainer.style.top = '0';
+    snowContainer.style.left = '0';
+    snowContainer.style.width = '100%';
+    snowContainer.style.height = '100%';
+    snowContainer.style.pointerEvents = 'none';
+    snowContainer.style.zIndex = '9998';
+    document.body.appendChild(snowContainer);
+    setInterval(() => {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      snowflake.innerHTML = '??';
+      snowflake.style.left = Math.random() * 100 + '%';
+      snowflake.style.fontSize = Math.random() * 20 + 10 + 'px';
+      snowflake.style.animationDuration = Math.random() * 5 + 3 + 's';
+      snowflake.style.opacity = Math.random() * 0.7 + 0.3;
+      snowContainer.appendChild(snowflake);
+      setTimeout(() => { snowflake.remove(); }, 8000);
+    }, 200);
+  }
+  createSnow();
+
+  // ---------- CATEGORY-SPECIFIC HIGH-QUALITY IMAGE ARRAYS (all working) ----------
+  const perfumeImages = [
+    "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=400",
+    "https://images.unsplash.com/photo-1541643600914-78b084683601?w=400",
+    "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400",
+    "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=400",
+    "https://images.unsplash.com/photo-1585386959984-41552e4f1dd0?w=400"
+  ];
+  const lipstickImages = [
+    "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400",
+    "https://images.unsplash.com/photo-1589330273594-fade1ee91647?w=400",
+    "https://images.unsplash.com/photo-1596462502278-27bfdc6c91fc?w=400",
+    "https://images.unsplash.com/photo-1583241297890-5cc525b4121d?w=400",
+    "https://images.unsplash.com/photo-1583241689030-7dff1f4a1f4e?w=400"
+  ];
+  const facewashImages = [
+    "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400",
+    "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400",
+    "https://images.unsplash.com/photo-1570194065650-d99fb4d8b0a5?w=400",
+    "https://images.unsplash.com/photo-1620916566397-39f1143ab5be?w=400",
+    "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400"
+  ];
+  const cremeImages = [
+    "https://images.unsplash.com/photo-1570194065650-d99fb4d8b0a5?w=400",
+    "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=400",
+    "https://images.unsplash.com/photo-1620916566397-39f1143ab5be?w=400",
+    "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400",
+    "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400"
+  ];
+
+  function getRandomImage(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  // Product names arrays
+  const perfumeNames = ["Oud Noir", "Rose Petals", "Musk Amber", "Vanilla Bloom", "Sandalwood Breeze", "Jasmine Dream", "Citrus Splash", "White Orchid", "Midnight Rush", "Golden Dust", "Sea Breeze", "Royal Oud", "Floral Burst", "Coconut Kiss", "Spice Route", "Berry Bliss", "Honey Nectar", "Lavender Fields", "Amber Velvet", "Pearl Essence"];
+  const lipstickNames = ["Ruby Red", "Nude Pink", "Berry Matte", "Crimson Glow", "Rose Satin", "Peach Creme", "Burgundy Wine", "Coral Dream", "Mauve Magic", "Plum Perfection", "Brown Sugar", "Cherry Blossom", "Dusty Rose", "Orange Flame", "Pink Champagne", "Violet Velvet", "Red Carpet", "Soft Beige", "Magenta Shine", "Fuchsia Flash"];
+  const facewashNames = ["Gentle Aloe", "Charcoal Clean", "Vitamin C Glow", "Tea Tree Oil", "Rose Water Wash", "Honey Hydrating", "Salicylic Acid", "Brightening Peel", "Green Tea Fresh", "Cucumber Cool", "Lemon Zest", "Oatmeal Soothing", "Sulfur Clear", "Niacinamide Bright", "Coffee Scrub", "Milk Cream", "Turmeric Radiance", "Saffron Glow", "Papaya Enzyme", "Rice Water"];
+  const cremeNames = ["Hydrating Day Cream", "Retinol Night Cream", "Vitamin C Brightening", "Collagen Firming", "Shea Butter Rich", "Aloe Vera Gel", "SPF 50 Sunscreen", "Anti-Aging Gold", "Under Eye Cream", "Facial Moisturizer", "Matte Finish Gel", "Rosehip Repair", "Ceramide Cream", "Niacinamide Moisturizer", "Hyaluronic Acid", "Squalane Balm", "Peptide Lift", "Calming Cica", "Charcoal Purifying", "Lotus Radiance"];
+
+  function generateProducts() {
+    let products = [];
+    let id = 1;
+    for (let i = 0; i < 20; i++) {
+      // Perfume
+      products.push({
+        id: id++, name: `${perfumeNames[i % perfumeNames.length]} Perfume`, category: "Perfume",
+        price: `? ${Math.floor(Math.random() * 5000 + 2000)}`, rating: (4 + Math.random()).toFixed(1),
+        image: getRandomImage(perfumeImages), description: "Long-lasting luxury fragrance with exotic notes."
+      });
+      // Lipstick
+      products.push({
+        id: id++, name: `${lipstickNames[i % lipstickNames.length]} Lipstick`, category: "Lipstick",
+        price: `? ${Math.floor(Math.random() * 2500 + 800)}`, rating: (4 + Math.random()).toFixed(1),
+        image: getRandomImage(lipstickImages), description: "Creamy matte finish, highly pigmented and hydrating."
+      });
+      // Face Wash
+      products.push({
+        id: id++, name: `${facewashNames[i % facewashNames.length]} Face Wash`, category: "Face Wash",
+        price: `? ${Math.floor(Math.random() * 1200 + 500)}`, rating: (4 + Math.random()).toFixed(1),
+        image: getRandomImage(facewashImages), description: "Gentle cleanser for glowing, oil-free skin."
+      });
+      // Beauty Cremes
+      products.push({
+        id: id++, name: `${cremeNames[i % cremeNames.length]} Beauty Creme`, category: "Beauty Cremes",
+        price: `? ${Math.floor(Math.random() * 3000 + 1000)}`, rating: (4 + Math.random()).toFixed(1),
+        image: getRandomImage(cremeImages), description: "Nourishing cream for radiant, youthful complexion."
+      });
+    }
+    return products;
+  }
+  const allProducts = generateProducts(); // 80 products
+
+  // Cart & Auth
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+  function saveCart() { localStorage.setItem('cart', JSON.stringify(cart)); }
+  function updateCartUI() {
+    const cartDiv = document.getElementById('cartItemsList');
+    const totalSpan = document.getElementById('cartTotal');
+    if (!cartDiv) return;
+    if (cart.length === 0) { cartDiv.innerHTML = '<p>Cart is empty</p>'; totalSpan.innerText = 'Total: ? 0'; return; }
+    let total = 0;
+    cartDiv.innerHTML = cart.map((item, idx) => {
+      const priceNum = parseInt(item.price.replace('? ', '').replace(',', ''));
+      total += priceNum * item.qty;
+      return `<div class="cart-item"><img src="${item.image}" width="50" height="50" style="border-radius:12px; object-fit:cover;"><div><strong>${item.name}</strong><br>${item.price} x ${item.qty}<br><button class="remove-item" data-idx="${idx}">Remove</button></div></div>`;
+    }).join('');
+    totalSpan.innerText = `Total: ? ${total.toLocaleString()}`;
+    document.querySelectorAll('.remove-item').forEach(btn => {
+      btn.addEventListener('click', (e) => { const idx = parseInt(btn.dataset.idx); cart.splice(idx,1); saveCart(); updateCartUI(); });
+    });
+  }
+
+  function addToCart(product) {
+    const existing = cart.find(p => p.id === product.id);
+    if (existing) existing.qty++;
+    else cart.push({ ...product, qty: 1 });
+    saveCart();
+    updateCartUI();
+    alert(`${product.name} added to cart!`);
+  }
+
+  // Render product cards
+  function renderProductCards(productsArray, containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = productsArray.map(p => `
+      <div class="product-card" data-product='${JSON.stringify(p)}'>
+        <div class="product-img"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400'"></div>
+        <div class="product-info">
+          <div class="product-title">${p.name}</div>
+          <div class="price">${p.price}</div>
+          <div class="rating">? ${p.rating}</div>
+          <button class="add-to-cart-btn" data-id="${p.id}">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll(`#${containerId} .add-to-cart-btn`).forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.product-card');
+        const product = JSON.parse(card.getAttribute('data-product'));
+        addToCart(product);
+      });
+    });
+    document.querySelectorAll(`#${containerId} .product-card`).forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.classList.contains('add-to-cart-btn')) return;
+        const product = JSON.parse(card.getAttribute('data-product'));
+        showProductModal(product);
+      });
+    });
+  }
+
+  function showProductModal(product) {
+    const modalHtml = `
+      <div style="text-align:center;"><img src="${product.image}" style="max-width:200px; border-radius:28px;"></div>
+      <h2>${product.name}</h2>
+      <div class="price">${product.price}</div>
+      <p><strong>Description:</strong> ${product.description} Premium quality, cruelty-free.</p>
+      <button class="btn-primary" id="modalAddToCart">Add to Cart</button>
+    `;
+    const modal = document.getElementById('productModal');
+    document.getElementById('modalProductDetail').innerHTML = modalHtml;
+    modal.style.display = 'flex';
+    document.getElementById('modalAddToCart').onclick = () => { addToCart(product); modal.style.display = 'none'; };
+  }
+
+  function showCategoryProducts(category) {
+    loadPage('shop');
+    setTimeout(() => {
+      const filtered = allProducts.filter(p => p.category === category);
+      renderProductCards(filtered, 'allProductsGrid');
+    }, 100);
+  }
+
+  // Home Page
+  const categories = ["Perfume", "Lipstick", "Face Wash", "Beauty Cremes"];
+  const categoryImages = {
+    "Perfume": "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=150",
+    "Lipstick": "https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=150",
+    "Face Wash": "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=150",
+    "Beauty Cremes": "https://images.unsplash.com/photo-1570194065650-d99fb4d8b0a5?w=150"
+  };
+  const homePageHTML = `
+    <div class="hero-banner" data-aos="fade-up">
+      <h2>? Best Seller of the Month ?</h2>
+      <p class="highlight">Luxury Perfumes & Velvet Lipsticks</p>
+      <p>Up to 30% off + Free Shipping</p>
+      <button class="btn-primary" id="shopNowBanner">Shop Now ?</button>
+    </div>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Shop by Category</h2>
+      <div class="category-grid" data-aos="fade-up">
+        ${categories.map(cat => `<div class="category-card" data-cat="${cat}"><img src="${categoryImages[cat]}" alt="${cat}"><h3>${cat}</h3><p>Explore</p></div>`).join('')}
+      </div>
+      <h2 class="section-title" data-aos="fade-up">?? Hot Sell Products ??</h2>
+      <div id="hotSellGrid" class="product-grid"></div>
+    </div>
+  `;
+  const shopPageHTML = `<div class="container"><h2 class="section-title">All Products</h2><div id="allProductsGrid" class="product-grid"></div></div>`;
+  const aboutPageHTML = `<div class="container"><div style="padding:3rem 0;"><h2>About Kashif Beauties</h2><p>We bring you authentic perfumes, lipsticks, face washes, and beauty cremes. Quality guaranteed.</p></div></div>`;
+  const contactPageHTML = `<div class="container"><div style="padding:3rem 0;"><h2>Contact Us</h2><p><i class="fas fa-phone-alt"></i> +92 345 0959199</p><p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/923450959199" target="_blank">Chat on WhatsApp</a></p><form id="contactForm"><input type="text" placeholder="Name"><input type="email" placeholder="Email"><textarea rows="4"></textarea><button class="btn-primary">Send</button></form></div></div>`;
+  const privacyPageHTML = `<div class="container"><div style="padding:2rem;"><h2>Privacy Policy</h2><p>Your data is safe. Contact +92 345 0959199 for queries.</p></div></div>`;
+
+  const pages = { home: homePageHTML, shop: shopPageHTML, about: aboutPageHTML, contact: contactPageHTML, privacy: privacyPageHTML };
+
+  function loadPage(pageId) {
+    document.getElementById('app-root').innerHTML = pages[pageId];
+    if (pageId === 'home') {
+      const hotSell = allProducts.slice(0, 8);
+      renderProductCards(hotSell, 'hotSellGrid');
+      document.querySelectorAll('.category-card').forEach(card => {
+        card.addEventListener('click', () => showCategoryProducts(card.getAttribute('data-cat')));
+      });
+      document.getElementById('shopNowBanner')?.addEventListener('click', () => loadPage('shop'));
+    }
+    if (pageId === 'shop') {
+      renderProductCards(allProducts, 'allProductsGrid');
+    }
+    attachGlobalEvents();
+    AOS.refresh();
+  }
+
+  function attachGlobalEvents() {
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', (e) => { e.preventDefault(); loadPage(link.getAttribute('data-page')); window.scrollTo({ top: 0 }); });
+    });
+    document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Thank you!'); e.target.reset(); });
+    document.getElementById('userIcon')?.addEventListener('click', () => document.getElementById('loginModal').style.display = 'flex');
+    document.getElementById('cartIcon')?.addEventListener('click', () => document.getElementById('cartSidebar').classList.add('open'));
+    document.getElementById('closeCart')?.addEventListener('click', () => document.getElementById('cartSidebar').classList.remove('open'));
+    document.getElementById('searchBtn')?.addEventListener('click', () => {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      if (query) {
+        loadPage('shop');
+        setTimeout(() => {
+          const filtered = allProducts.filter(p => p.name.toLowerCase().includes(query));
+          renderProductCards(filtered, 'allProductsGrid');
+        }, 100);
+      }
+    });
+    document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+      if (cart.length === 0) { alert('Cart is empty'); return; }
+      if (!currentUser) { alert('Please login/signup first'); document.getElementById('loginModal').style.display = 'flex'; return; }
+      document.getElementById('customerModal').style.display = 'flex';
+      document.getElementById('cartSidebar').classList.remove('open');
+    });
+    document.getElementById('placeOrderBtn')?.addEventListener('click', () => {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      if (!name || !phone || !address) { alert('All fields required'); return; }
+      let total = 0;
+      cart.forEach(item => total += parseInt(item.price.replace('? ', '').replace(',', '')) * item.qty);
+      const orderMsg = `New Order from ${name}\nPhone: ${phone}\nAddress: ${address}\nProducts: ${cart.map(i=>`${i.name} x${i.qty}`).join(', ')}\nTotal: ? ${total.toLocaleString()}`;
+      alert(`? Order placed!\n${orderMsg}\n\nWe will contact you on WhatsApp.`);
+      window.open(`https://wa.me/923450959199?text=${encodeURIComponent(orderMsg)}`, '_blank');
+      cart = []; saveCart(); updateCartUI();
+      document.getElementById('customerModal').style.display = 'none';
+      document.getElementById('custName').value = '';
+      document.getElementById('custPhone').value = '';
+      document.getElementById('custAddress').value = '';
+    });
+  }
+
+  // Login/Signup
+  document.getElementById('loginBtnAction')?.addEventListener('click', () => {
+    const name = document.getElementById('loginName').value.trim();
+    const email = document.getElementById('loginEmail').value.trim();
+    const pwd = document.getElementById('loginPassword').value;
+    if (!name || !email || !pwd) { document.getElementById('loginMessage').innerText = 'All fields required'; return; }
+    const users = JSON.parse(localStorage.getItem('users')) || [];
+    let user = users.find(u => u.email === email);
+    if (!user) {
+      user = { name, email, password: pwd };
+      users.push(user);
+      localStorage.setItem('users', JSON.stringify(users));
+      document.getElementById('loginMessage').innerText = 'Account created! Logged in.';
+    } else {
+      if (user.password !== pwd) { document.getElementById('loginMessage').innerText = 'Wrong password'; return; }
+      document.getElementById('loginMessage').innerText = 'Logged in successfully';
+    }
+    currentUser = user;
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    document.getElementById('loginModal').style.display = 'none';
+    alert(`Welcome ${user.name}!`);
+  });
+  document.getElementById('closeLoginModal')?.addEventListener('click', () => document.getElementById('loginModal').style.display = 'none');
+  document.getElementById('closeCustomerModal')?.addEventListener('click', () => document.getElementById('customerModal').style.display = 'none');
+  
+  // Product Modal DOM element
+  const prodModal = document.createElement('div'); prodModal.id = 'productModal'; prodModal.className = 'modal';
+  prodModal.innerHTML = `<div class="modal-content"><span class="close-modal">&times;</span><div id="modalProductDetail"></div></div>`;
+  document.body.appendChild(prodModal);
+  document.querySelector('#productModal .close-modal').onclick = () => document.getElementById('productModal').style.display = 'none';
+  window.onclick = (e) => { if (e.target.classList.contains('modal')) e.target.style.display = 'none'; };
+
+  updateCartUI();
+  loadPage('home');
+</script>
+</body>
+</html>
